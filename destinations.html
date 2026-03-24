@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200"> <title>Adventure Awaits | Travel Destination</title>
+    <style>
+        :root {
+            --primary-blue: #2769ff;
+            --soft-cream: #f7ede0;
+            --text-dark: #1a1a1a;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #fff;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 12px 30px;
+            border-radius: 100px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-weight: 800; font-size: 1.4rem; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin: 0 15px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        nav a:hover { color: var(--primary-blue); }
+
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .btn-join {
+            background: var(--primary-blue);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1506929662033-753939027c30?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .badge-pill {
+            background: var(--soft-cream);
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .badge-pill span { color: var(--primary-blue); cursor: pointer; text-decoration: underline; margin-left: 5px; }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin: 0;
+            line-height: 1.1;
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin: 25px 0 40px;
+        }
+
+        .btn-group { display: flex; gap: 20px; }
+        .btn {
+            padding: 15px 35px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .btn-white { background: var(--soft-cream); color: var(--text-dark); }
+        .btn-blue { background: var(--primary-blue); color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+
+        /* --- DISCOVER SECTION --- */
+        .section-discover {
+            max-width: 1200px;
+            margin: 100px auto;
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            padding: 0 20px;
+        }
+
+        .discover-content { flex: 1; }
+        .discover-image { flex: 1; }
+        .discover-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.05);
+        }
+
+        .sub-head { color: #888; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; font-weight: 700; margin-bottom: 10px; display: block;}
+        .section-discover h2 { font-size: 2.8rem; margin: 10px 0 25px; line-height: 1.2; }
+        .section-discover p { color: #666; font-size: 1.1rem; line-height: 1.7; margin-bottom: 35px; }
+
+        /* --- GRID SECTION --- */
+        .section-grid {
+            background-color: #fff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 50px auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop */
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: var(--soft-cream);
+            padding: 25px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-align: left;
+            transition: var(--transition);
+        }
+        .feature-card:hover { background: #f0e4d4; }
+        .icon-box {
+            background: #fff;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-size: 1.2rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🌐 Adventure</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Destinations</a>
+            <a href="#">Reviews</a>
+            <a href="#">FAQ</a>
+            <a href="#">Contact</a>
+        </nav>
+        <div class="nav-right">
+            <a href="#">Sign In</a>
+            <a href="#" class="btn-join">Join Us Now</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="badge-pill">Explore the World Like Never Before <span>Discover More</span></div>
+        <h1>Welcome to Your Next<br>Adventure!</h1>
+        <p>Find breathtaking places and unforgettable experiences at your fingertips.</p>
+        <div class="btn-group">
+            <a href="#" class="btn btn-white">Learn More</a>
+            <a href="#" class="btn btn-blue">Start Your Journey</a>
+        </div>
+    </section>
+
+    <section class="section-discover">
+        <div class="discover-content">
+            <span class="sub-head">Explore the World</span>
+            <h2>Discover Amazing Destinations with Us!</h2>
+            <p>Join our community and embark on unforgettable adventures around the globe. Your journey starts here with expert guides and hand-picked local secrets.</p>
+            <a href="#" class="btn btn-blue">Start Your Adventure</a>
+            <p style="margin-top: 25px; font-size: 0.9rem;">Already a Member? <a href="#" style="color: var(--primary-blue); text-decoration: none; font-weight: 600;">Sign In Now</a></p>
+        </div>
+        <div class="discover-image">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1000&auto=format&fit=crop" alt="Tropical Beach">
+        </div>
+    </section>
+
+    <section class="section-grid">
+        <span class="sub-head">Explore the World</span>
+        <h2 style="font-size: 2.5rem;">Discover Amazing Destinations</h2>
+
+        <div class="features-container">
+            <div class="feature-card"><div class="icon-box">⚡</div> Stunning Landscapes</div>
+            <div class="feature-card"><div class="icon-box">🏛️</div> Cultural Richness</div>
+            <div class="feature-card"><div class="icon-box">🌙</div> Adventure Awaits</div>
+            <div class="feature-card"><div class="icon-box">🍱</div> Culinary Delights</div>
+            <div class="feature-card"><div class="icon-box">👨‍👩‍👧</div> Family-Friendly Activities</div>
+            <div class="feature-card"><div class="icon-box">🏨</div> Luxurious Stays</div>
+            <div class="feature-card"><div class="icon-box">🌿</div> Eco-Tourism Options</div>
+            <div class="feature-card"><div class="icon-box">⭐</div> Unique Experiences</div>
+        </div>
+
+        <div class="btn-group" style="justify-content: center; margin-top: 40px;">
+            <a href="#" class="btn btn-blue">Start Your Journey</a>
+            <a href="#" class="btn btn-white" style="border: 1px solid #ddd;">Find Out More</a>
+        </div>
+    </section>
+
+</body>
+</html>
